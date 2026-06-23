@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>障害のある患者の医療と合理的配慮 — 執筆者向け 学習・設計ハンドブック</title>
+<style>
+  :root{
+    --ink:#15323a;
+    --ink-soft:#3c565d;
+    --muted:#6c8086;
+    --bg:#f4f7f7;
+    --surface:#ffffff;
+    --surface-2:#fbfdfd;
+    --line:#d8e4e4;
+    --line-soft:#e7efef;
+    --teal:#0d7373;
+    --teal-deep:#0a5252;
+    --teal-tint:#e3f1f0;
+    --amber:#b9762a;
+    --amber-tint:#f9efe1;
+    --rose:#ab3b46;
+    --rose-tint:#f9e8ea;
+    --slate:#4f6a8f;
+    --slate-tint:#e9eef5;
+    --shadow:0 1px 2px rgba(21,50,58,.05), 0 8px 28px -16px rgba(21,50,58,.22);
+    --maxw:1240px;
+    --read:73ch;
+    --font-body:"Hiragino Kaku Gothic ProN","Hiragino Sans","BIZ UDPGothic","Yu Gothic","YuGothic","Noto Sans JP",Meiryo,sans-serif;
+    --font-serif:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif;
+    --font-mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth; -webkit-text-size-adjust:100%;}
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto;} *{animation:none !important; transition:none !important;} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:var(--font-body); font-size:16.5px; line-height:1.85;
+    font-feature-settings:"palt" 1; letter-spacing:.01em;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--teal-deep); text-underline-offset:3px; text-decoration-thickness:1px;}
+  a:focus-visible, button:focus-visible{outline:3px solid var(--amber); outline-offset:2px; border-radius:3px;}
+
+  /* ---------- Layout ---------- */
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 clamp(16px,4vw,40px);}
+  .shell{display:grid; grid-template-columns:266px minmax(0,1fr); gap:clamp(24px,3vw,52px); align-items:start;}
+  @media (max-width:980px){ .shell{grid-template-columns:1fr;} }
+
+  /* ---------- Hero ---------- */
+  .hero{background:linear-gradient(165deg,#0c3a3f 0%, #0d5b59 58%, #0e6b66 100%); color:#eaf6f4; position:relative; overflow:hidden;}
+  .hero::after{content:""; position:absolute; inset:0; background:
+    radial-gradient(60% 80% at 88% 8%, rgba(185,118,42,.20), transparent 60%),
+    radial-gradient(50% 70% at 6% 96%, rgba(79,106,143,.22), transparent 60%);
+    pointer-events:none;}
+  .hero-in{position:relative; max-width:var(--maxw); margin:0 auto; padding:clamp(40px,7vw,76px) clamp(16px,4vw,40px) clamp(36px,6vw,60px);}
+  .eyebrow{font-family:var(--font-mono); font-size:12.5px; letter-spacing:.18em; text-transform:uppercase; color:#9fd9d2; margin:0 0 18px;}
+  .hero h1{font-family:var(--font-serif); font-weight:600; font-size:clamp(28px,5vw,46px); line-height:1.28; margin:0 0 8px; letter-spacing:.01em; color:#fff;}
+  .hero .sub{font-family:var(--font-serif); font-size:clamp(15px,2.2vw,19px); color:#cdeae6; margin:0 0 26px; font-weight:500;}
+  .hero .lede{max-width:60ch; color:#e3f3f0; font-size:16px; margin:0 0 30px;}
+  .hero .lede strong{color:#fff; font-weight:700;}
+  .meta-row{display:flex; flex-wrap:wrap; gap:10px 10px;}
+  .pill{font-family:var(--font-mono); font-size:12px; letter-spacing:.04em; background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.22); color:#eaf6f4; padding:6px 12px; border-radius:999px;}
+
+  /* social model device */
+  .model{margin:34px 0 0; display:flex; align-items:stretch; gap:0; flex-wrap:wrap; max-width:760px;}
+  .model .node{flex:1 1 180px; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.20); border-radius:12px; padding:16px 18px; min-width:160px;}
+  .model .node b{display:block; color:#fff; font-size:15px; margin-bottom:3px;}
+  .model .node span{font-size:13px; color:#bfe5e0; line-height:1.6;}
+  .model .barrier{flex:0 0 auto; display:flex; align-items:center; justify-content:center; padding:0 12px; position:relative;}
+  .model .barrier .b{font-family:var(--font-mono); font-size:11.5px; letter-spacing:.06em; color:#f4d9b4; background:rgba(185,118,42,.22); border:1px dashed rgba(244,217,180,.6); border-radius:8px; padding:7px 10px; text-align:center; line-height:1.5;}
+  @media (max-width:560px){ .model{flex-direction:column;} .model .barrier{padding:8px 0; transform:rotate(90deg);} }
+
+  /* ---------- Sidebar TOC ---------- */
+  .sidebar{position:sticky; top:0; align-self:start; max-height:100vh; overflow-y:auto; padding:26px 4px 40px; }
+  @media (max-width:980px){ .sidebar{position:static; max-height:none; overflow:visible; padding:18px 0 0;} }
+  .toc-title{font-family:var(--font-mono); font-size:11.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); margin:0 0 12px; padding-left:14px;}
+  .toc{list-style:none; margin:0; padding:0; border-left:1px solid var(--line);}
+  .toc a{display:block; text-decoration:none; color:var(--ink-soft); font-size:13.5px; line-height:1.45; padding:7px 12px 7px 14px; margin-left:-1px; border-left:2px solid transparent;}
+  .toc a:hover{color:var(--teal-deep); background:var(--surface-2);}
+  .toc a.part{font-weight:700; color:var(--ink); margin-top:8px;}
+  .toc a.sub{padding-left:26px; font-size:12.5px; color:var(--muted);}
+  .toc a.active{color:var(--teal-deep); border-left-color:var(--teal); background:var(--teal-tint); font-weight:600;}
+  .nav-toggle{display:none;}
+  @media (max-width:980px){
+    .nav-toggle{display:flex; align-items:center; gap:8px; width:100%; justify-content:space-between; background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:12px 16px; font-family:var(--font-body); font-size:15px; font-weight:700; color:var(--ink); cursor:pointer; box-shadow:var(--shadow);}
+    .toc-wrap{display:none; margin-top:10px;}
+    .toc-wrap.open{display:block;}
+  }
+
+  /* ---------- Content ---------- */
+  main{padding:40px 0 80px; min-width:0;}
+  .part{scroll-margin-top:18px; margin:0 0 60px;}
+  .part-head{display:flex; align-items:baseline; gap:14px; border-bottom:2px solid var(--ink); padding-bottom:12px; margin:0 0 26px;}
+  .part-num{font-family:var(--font-mono); font-size:13px; letter-spacing:.06em; color:#fff; background:var(--ink); border-radius:6px; padding:5px 9px; flex:0 0 auto; align-self:center;}
+  .part-head h2{font-family:var(--font-serif); font-weight:600; font-size:clamp(21px,3.2vw,28px); margin:0; line-height:1.3; letter-spacing:.01em;}
+  .part-head .tag{margin-left:auto; align-self:center; font-family:var(--font-mono); font-size:11.5px; letter-spacing:.04em; color:var(--muted); white-space:nowrap;}
+
+  section.block{scroll-margin-top:18px; margin:0 0 34px; max-width:var(--read);}
+  section.block.wide{max-width:none;}
+  h3.h{font-size:19px; font-weight:800; color:var(--ink); margin:30px 0 10px; line-height:1.45; display:flex; align-items:center; gap:10px;}
+  h3.h .kicker{font-family:var(--font-mono); font-size:12px; font-weight:600; letter-spacing:.04em; color:var(--teal-deep); background:var(--teal-tint); border-radius:5px; padding:3px 8px;}
+  h4.sh{font-size:15.5px; font-weight:800; color:var(--ink-soft); margin:20px 0 6px;}
+  p{margin:0 0 14px;}
+  .lead{font-size:17px; color:var(--ink-soft);}
+  ul.clean, ol.clean{margin:6px 0 16px; padding-left:1.3em;}
+  ul.clean li, ol.clean li{margin:6px 0; padding-left:.15em;}
+  ul.clean li::marker{color:var(--teal);}
+  strong{font-weight:800;}
+  .em{color:var(--teal-deep); font-weight:800;}
+
+  /* callouts */
+  .call{border-radius:12px; padding:18px 20px 18px; margin:18px 0; border:1px solid var(--line); background:var(--surface); box-shadow:var(--shadow); position:relative;}
+  .call .lab{display:inline-flex; align-items:center; gap:7px; font-family:var(--font-mono); font-size:11.5px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; margin:0 0 8px; padding:3px 9px; border-radius:999px;}
+  .call p:last-child, .call ul:last-child, .call ol:last-child{margin-bottom:0;}
+  .call.concept{border-left:4px solid var(--teal); background:linear-gradient(0deg,var(--surface),var(--surface)) ;}
+  .call.concept .lab{color:#fff; background:var(--teal);}
+  .call.evidence{border-left:4px solid var(--slate);}
+  .call.evidence .lab{color:#fff; background:var(--slate);}
+  .call.pitfall{border-left:4px solid var(--rose); background:var(--rose-tint);}
+  .call.pitfall .lab{color:#fff; background:var(--rose);}
+  .call.spec{border-left:4px solid var(--amber); background:var(--amber-tint);}
+  .call.spec .lab{color:#fff; background:var(--amber);}
+  .call.verify{border:1px dashed var(--amber); background:repeating-linear-gradient(135deg,#fcf6ec,#fcf6ec 12px,#faf1e2 12px,#faf1e2 24px);}
+  .call.verify .lab{color:#fff; background:var(--amber);}
+  .src{font-family:var(--font-mono); font-size:12px; color:var(--muted); display:block; margin-top:8px;}
+
+  /* tables */
+  .tbl-wrap{overflow-x:auto; margin:18px 0; border:1px solid var(--line); border-radius:12px; box-shadow:var(--shadow);}
+  table{border-collapse:collapse; width:100%; font-size:14px; background:var(--surface); min-width:560px;}
+  caption{caption-side:top; text-align:left; font-weight:800; font-size:14px; color:var(--ink-soft); padding:12px 14px 0;}
+  th, td{text-align:left; padding:11px 14px; border-bottom:1px solid var(--line-soft); vertical-align:top; line-height:1.6;}
+  thead th{background:var(--teal-deep); color:#fff; font-weight:700; font-size:13px; letter-spacing:.02em; position:sticky; top:0;}
+  tbody tr:nth-child(even){background:var(--surface-2);}
+  td.k{font-weight:800; color:var(--ink); white-space:nowrap;}
+  .chip{display:inline-block; font-family:var(--font-mono); font-size:11px; font-weight:600; padding:2px 8px; border-radius:5px; letter-spacing:.03em;}
+  .c1{background:var(--teal-tint); color:var(--teal-deep);}
+  .c2{background:var(--amber-tint); color:var(--amber);}
+  .c3{background:var(--slate-tint); color:var(--slate);}
+
+  /* timeline */
+  .timeline{margin:20px 0; padding:0; list-style:none; position:relative; border-left:2px solid var(--teal); margin-left:8px;}
+  .timeline li{position:relative; padding:0 0 18px 24px;}
+  .timeline li::before{content:""; position:absolute; left:-7px; top:5px; width:12px; height:12px; border-radius:50%; background:var(--surface); border:3px solid var(--teal);}
+  .timeline li.hot::before{background:var(--amber); border-color:var(--amber);}
+  .timeline .yr{font-family:var(--font-mono); font-weight:700; color:var(--teal-deep); font-size:13.5px;}
+  .timeline li.hot .yr{color:var(--amber);}
+  .timeline .ev{display:block; font-size:14.5px; color:var(--ink); margin-top:2px;}
+
+  /* flow */
+  .flow{display:flex; flex-wrap:wrap; align-items:stretch; gap:8px; margin:18px 0;}
+  .flow .step{flex:1 1 150px; min-width:140px; background:var(--surface); border:1px solid var(--line); border-top:3px solid var(--teal); border-radius:10px; padding:12px 14px; box-shadow:var(--shadow);}
+  .flow .step .n{font-family:var(--font-mono); font-size:11px; color:var(--teal-deep); font-weight:700;}
+  .flow .step b{display:block; font-size:14px; margin:3px 0 4px; color:var(--ink);}
+  .flow .step span{font-size:12.5px; color:var(--muted); line-height:1.55;}
+
+  /* disability cards */
+  .dgrid{display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:16px; margin:18px 0;}
+  .dcard{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:0; box-shadow:var(--shadow); overflow:hidden; display:flex; flex-direction:column;}
+  .dcard .top{padding:13px 16px; border-bottom:1px solid var(--line-soft); background:var(--surface-2);}
+  .dcard .top h4{margin:0; font-size:16px; font-weight:800; color:var(--ink); display:flex; align-items:center; gap:8px;}
+  .dcard .top .dot{width:9px; height:9px; border-radius:50%; background:var(--teal); flex:0 0 auto;}
+  .dcard .body{padding:14px 16px; font-size:13.5px; line-height:1.72; flex:1;}
+  .dcard .body .row{margin-bottom:11px;}
+  .dcard .body .row:last-child{margin-bottom:0;}
+  .dcard .body .rl{font-family:var(--font-mono); font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; font-weight:600; color:var(--muted); display:block; margin-bottom:2px;}
+  .dcard .body .trouble{color:var(--ink);}
+  .dcard .body .care{color:var(--ink);}
+  .dcard .body .evi{color:var(--ink-soft); font-style:normal; border-top:1px dashed var(--line); padding-top:9px; margin-top:11px;}
+  .dcard .body .evi .rl{color:var(--slate);}
+  .dcard ul{margin:2px 0 0; padding-left:1.15em;}
+  .dcard ul li{margin:2px 0;}
+  .dcard ul li::marker{color:var(--teal);}
+
+  /* spec blocks for the 3 items */
+  .spec-item{border:1px solid var(--line); border-radius:14px; overflow:hidden; margin:18px 0; box-shadow:var(--shadow); background:var(--surface);}
+  .spec-item .hd{padding:16px 20px; color:#fff; display:flex; align-items:center; gap:12px;}
+  .spec-item.i1 .hd{background:linear-gradient(100deg,var(--teal-deep),var(--teal));}
+  .spec-item.i2 .hd{background:linear-gradient(100deg,#9a6322,var(--amber));}
+  .spec-item.i3 .hd{background:linear-gradient(100deg,#3e567a,var(--slate));}
+  .spec-item .hd .id{font-family:var(--font-serif); font-size:26px; font-weight:600; line-height:1;}
+  .spec-item .hd .ti{font-weight:800; font-size:16.5px; line-height:1.35;}
+  .spec-item .hd .role{margin-left:auto; font-family:var(--font-mono); font-size:11px; letter-spacing:.05em; background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.3); padding:4px 9px; border-radius:999px; white-space:nowrap;}
+  .spec-item .bd{padding:16px 20px 18px;}
+  .spec-item .aim{font-size:14px; color:var(--ink-soft); margin:0 0 12px; padding-bottom:12px; border-bottom:1px solid var(--line-soft);}
+  .spec-item .aim b{color:var(--ink);}
+  .outline{list-style:none; margin:0; padding:0; counter-reset:sec;}
+  .outline > li{padding:8px 0; border-bottom:1px dashed var(--line-soft);}
+  .outline > li:last-child{border-bottom:0;}
+  .outline .secn{font-family:var(--font-mono); font-size:12px; font-weight:700; color:var(--teal-deep); margin-right:8px;}
+  .spec-item.i2 .outline .secn{color:var(--amber);}
+  .spec-item.i3 .outline .secn{color:var(--slate);}
+  .outline .sect{font-weight:800; color:var(--ink); font-size:14.5px;}
+  .outline .det{display:block; font-size:13px; color:var(--muted); margin-top:3px; line-height:1.6;}
+  .outline .end{margin-top:10px; font-size:13px;}
+  .outline .end .e{display:inline-block; font-family:var(--font-mono); font-size:11px; background:var(--surface-2); border:1px solid var(--line); border-radius:5px; padding:3px 8px; margin:3px 6px 0 0; color:var(--ink-soft);}
+
+  /* checklist */
+  .checklist{list-style:none; margin:14px 0; padding:0; display:grid; gap:8px;}
+  .checklist li{display:flex; gap:12px; align-items:flex-start; background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:12px 15px; box-shadow:var(--shadow);}
+  .checklist .box{flex:0 0 auto; width:20px; height:20px; border:2px solid var(--teal); border-radius:5px; margin-top:2px;}
+  .checklist .txt b{display:block; color:var(--ink);}
+  .checklist .txt span{font-size:13.5px; color:var(--muted);}
+
+  /* refs */
+  .refgrp{margin:14px 0 22px;}
+  .refgrp h4{font-size:14px; font-weight:800; color:var(--teal-deep); margin:0 0 8px; padding-bottom:5px; border-bottom:1px solid var(--line);}
+  ol.refs{margin:0; padding-left:1.4em; font-size:13.5px; line-height:1.7;}
+  ol.refs li{margin:7px 0; color:var(--ink-soft);}
+  ol.refs li b{color:var(--ink);}
+  ol.refs .j{font-style:italic; color:var(--ink-soft);}
+  .reftag{font-family:var(--font-mono); font-size:10.5px; background:var(--slate-tint); color:var(--slate); border-radius:4px; padding:1px 6px; margin-right:6px;}
+
+  .note{font-size:13px; color:var(--muted);}
+  hr.soft{border:0; border-top:1px solid var(--line); margin:30px 0;}
+
+  footer{background:#0c2a2f; color:#bcdedb; padding:34px 0 40px; font-size:13.5px;}
+  footer .wrap{max-width:var(--maxw);}
+  footer h4{color:#fff; font-size:14px; margin:0 0 10px; font-family:var(--font-mono); letter-spacing:.06em; text-transform:uppercase;}
+  footer p{color:#a8d0cc; max-width:80ch;}
+  footer a{color:#8fd2cb;}
+
+  @media print{
+    .sidebar, .nav-toggle, .hero::after{display:none !important;}
+    .shell{grid-template-columns:1fr;}
+    body{font-size:11pt; background:#fff;}
+    .call, .dcard, table, .spec-item, .checklist li{box-shadow:none;}
+    .part{margin-bottom:24px;}
+    a{color:var(--ink);}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-in">
+    <p class="eyebrow">かかりつけ医機能研修 ／ 第2テーマ 2)-①②③ ／ 執筆者向け資料</p>
+    <h1>障害のある患者の医療と合理的配慮</h1>
+    <p class="sub">学習・設計ハンドブック ― 書きながら学ぶための一冊</p>
+    <p class="lede">このハンドブックは、3つの執筆項目（①総論・②障害別・③共通の取組）を担当する先生方が、<strong>テーマの知識を学びながら</strong>、同時に<strong>自分の章の設計図を確認できる</strong>ように作りました。総合診療には精通していても、障害者差別解消法・合理的配慮・各障害のエビデンスは「これから学ぶ」領域です。まずここで土台を作ってから執筆に入れます。</p>
+    <div class="meta-row">
+      <span class="pill">2024年4月 合理的配慮が法的義務に</span>
+      <span class="pill">一次文献・主要ガイドライン準拠</span>
+      <span class="pill">各項目 10,000〜15,000字</span>
+      <span class="pill">最終更新時は最新情報を要確認</span>
+    </div>
+
+    <div class="model" aria-label="社会モデルの考え方">
+      <div class="node"><b>患者（障害特性）</b><span>視覚・聴覚・肢体・発達・知的・精神 など</span></div>
+      <div class="barrier"><span class="b">社会的障壁<br>（情報・態度・設備・制度）</span></div>
+      <div class="node"><b>医療（同等の機会）</b><span>診断・治療・予防を等しく受けられる状態</span></div>
+    </div>
+    <p class="lede" style="margin-top:18px; margin-bottom:0;">障害は人の中ではなく、<strong>人と環境の“あいだ”</strong>にあります。合理的配慮とは、そのあいだの障壁を取り除き、同じ土俵に立ってもらうための調整です。この一文が、3項目すべてを貫く背骨になります。</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="shell">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <button class="nav-toggle" aria-expanded="false" aria-controls="toc">目次を開く <span aria-hidden="true">▾</span></button>
+      <div class="toc-wrap" id="toc">
+        <p class="toc-title">Contents</p>
+        <nav aria-label="目次">
+        <ul class="toc">
+          <li><a class="part" href="#p0">0 ｜ 全体設計（執筆仕様）</a></li>
+          <li><a class="sub" href="#p0-1">3項目の関係と設計原則</a></li>
+          <li><a class="sub" href="#p0-2">分担・重複の交通整理</a></li>
+          <li><a class="sub" href="#p0-3">共通の執筆ルール</a></li>
+          <li><a class="sub" href="#p0-4">①②③ 詳細目次</a></li>
+          <li><a class="part" href="#p1">1 ｜ 共通基盤：法制度と合理的配慮</a></li>
+          <li><a class="sub" href="#p1-1">障害とは何か（社会モデル）</a></li>
+          <li><a class="sub" href="#p1-2">障害種別・手帳・等級</a></li>
+          <li><a class="sub" href="#p1-3">法のマップと変遷</a></li>
+          <li><a class="sub" href="#p1-4">合理的配慮の要件と判断</a></li>
+          <li><a class="sub" href="#p1-5">かかりつけ医の実務（診断書）</a></li>
+          <li><a class="part" href="#p2">2 ｜ 4つの落とし穴</a></li>
+          <li><a class="part" href="#p3">3 ｜ 障害種別ガイド</a></li>
+          <li><a class="sub" href="#p3-0">障害 × 場面 早見表</a></li>
+          <li><a class="sub" href="#p3-1">感覚・コミュニケーション</a></li>
+          <li><a class="sub" href="#p3-2">肢体不自由・内部障害</a></li>
+          <li><a class="sub" href="#p3-3">発達・知的・精神</a></li>
+          <li><a class="part" href="#p4">4 ｜ 共通の取組・運用</a></li>
+          <li><a class="part" href="#p5">5 ｜ 一次文献リスト</a></li>
+          <li><a class="part" href="#p6">6 ｜ 執筆チェックリスト</a></li>
+        </ul>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main>
+
+      <!-- ===================== PART 0 ===================== -->
+      <div class="part" id="p0">
+        <div class="part-head"><span class="part-num">PART 0</span><h2>全体設計 ― 執筆仕様（A）</h2><span class="tag">まずここを読む</span></div>
+
+        <section class="block" id="p0-1">
+          <p class="lead">①②③は内容が近接しているため、放っておくと重複します。1人が全体を見るからこそ、重複を排し相互に補完し合う<strong>一つの三部作</strong>として設計できます。</p>
+
+          <h3 class="h"><span class="kicker">構造</span>3項目を「枠組み → 各論 → 運用」で配置する</h3>
+          <div class="flow">
+            <div class="step"><span class="n">① 総論</span><b>枠組み（なぜ・何を）</b><span>定義・制度・法・合理的配慮の概念</span></div>
+            <div class="step"><span class="n">② 障害別</span><b>各論（具体的に何を）</b><span>障害ごとの困りごと→合理的配慮</span></div>
+            <div class="step"><span class="n">③ 共通</span><b>運用（どう実装するか）</b><span>体制・心理的安全性・UD・補助犬</span></div>
+          </div>
+
+          <div class="call concept">
+            <span class="lab">設計の3原則</span>
+            <p>e-learningは<strong>学習者が1項目だけ単独で受講しうる</strong>ため、各項目は次の3つを同時に満たす必要があります。</p>
+            <ul class="clean">
+              <li><strong>独立完結</strong>：その項目だけ読んでも理解が成立する。</li>
+              <li><strong>非冗長</strong>：他項目と同じ説明を繰り返さない。</li>
+              <li><strong>相互参照</strong>：共有概念は「①で定義し、②③では1〜2文で要約＋①を参照」。</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="block wide" id="p0-2">
+          <h3 class="h"><span class="kicker">重複対策</span>分担・重複の交通整理</h3>
+          <p>必須学修項目が①と③で一部かぶっています。次のとおり役割を分けると、3本がきれいに棲み分けられます。</p>
+          <div class="tbl-wrap">
+            <table>
+              <caption>共有しがちな論点の振り分け</caption>
+              <thead><tr><th>論点</th><th><span class="chip c1">①総論で扱う</span></th><th><span class="chip c3">③共通で扱う</span></th></tr></thead>
+              <tbody>
+                <tr><td class="k">差別解消法・<br>医療向けガイドライン</td><td>変遷・概要・法的構造（<b>概念</b>として）</td><td>日々の<b>実務ツール</b>としての使い方（チェックリスト的活用）</td></tr>
+                <tr><td class="k">環境整備</td><td>合理的配慮との関係（<b>概念</b>）</td><td>ユニバーサルデザイン・バリアフリーの<b>実践</b></td></tr>
+                <tr><td class="k">意思の表明・<br>建設的対話</td><td>合理的配慮の<b>要件</b>として定義</td><td>意思決定支援の<b>実践</b>（代理表明・同席者）</td></tr>
+                <tr><td class="k">身体障害者補助犬</td><td>（扱わない）</td><td>補助犬法＋<b>受け入れ実践例</b>（③が担当）</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="call pitfall">
+            <span class="lab">重要な注意</span>
+            <p><strong>認知症は②で扱いません。</strong>認知症は第2テーマ 1)-④「認知症の包括的管理」に独立項目があります。②で重複させず、必要なら一文の相互参照にとどめます。同様に、高齢者の生活習慣病など他項目が持つ内容には踏み込みません。</p>
+          </div>
+        </section>
+
+        <section class="block" id="p0-3">
+          <h3 class="h"><span class="kicker">様式</span>共通の執筆ルール（見本原稿の作法を踏襲）</h3>
+          <p>見本原稿（第1テーマ「頭痛」）は疾患項目なので「総論／初診時／マネジメント／緊急時／紹介」の型ですが、<strong>第2テーマは必須項目が異なります</strong>。したがって①②③は、教材作成ガイドの必須学修項目を<strong>見出しの骨格</strong>にします。一方で、次の作法は共通で引き継ぎます。</p>
+          <ul class="clean">
+            <li>文末は<strong>「ですます調」</strong>で統一。</li>
+            <li>各項目に<strong>確認テスト＋症例ドリル＋解説</strong>を内蔵（見本のように各セクション末で確認するリズム）。</li>
+            <li>各項目<strong>10,000〜15,000字</strong>（図表・文献を含む）。</li>
+            <li>図表は<strong>1点 ≒ 500字</strong>で字数換算。各図表にタイトル・説明文・本文参照箇所を明示。</li>
+            <li>参考文献を明記（本文・図表中の参照箇所＋文献リスト）。</li>
+            <li>他文献の図表を転載する場合は<strong>原典コピー添付・許諾が必要</strong>（UpToDateは執筆者自身の申請）。</li>
+          </ul>
+          <div class="call verify">
+            <span class="lab">最終稿前に要確認</span>
+            <p>本ハンドブックは一次資料（厚生労働省ガイドライン・各法令・PubMed掲載論文）に基づいて作成していますが、<strong>法制度・診断書様式・統計は改定されます</strong>。提出前に、厚労省「医療関係事業者向けガイドライン」の最新版と、引用論文・数値の現行性を再確認してください。</p>
+          </div>
+        </section>
+
+        <section class="block wide" id="p0-4">
+          <h3 class="h"><span class="kicker">設計図</span>①②③ それぞれの詳細目次</h3>
+          <p>これが各担当者に渡す「仕様書」です。必須学修項目に対応させ、見本の作法に合わせています。</p>
+
+          <!-- ① -->
+          <div class="spec-item i1">
+            <div class="hd"><span class="id">①</span><span class="ti">障害のある人を取り巻く近年の社会変化（総論）</span><span class="role">枠組み</span></div>
+            <div class="bd">
+              <p class="aim"><b>ねらい：</b>かかりつけ医が知っておくべき「障害をめぐる枠組み」を装備する。②③の土台となる。</p>
+              <ul class="outline">
+                <li><span class="secn">0</span><span class="sect">総論・イントロ</span><span class="det">なぜ今学ぶか：2024年4月の義務化／超高齢社会で障害のある患者は増える／健康格差は回避可能。</span></li>
+                <li><span class="secn">1</span><span class="sect">障害とは何か</span><span class="det">障害の定義（障害者基本法）と社会モデル・ICFの視点／障害種別／障害等級・手帳制度（身体・療育・精神）。</span></li>
+                <li><span class="secn">2</span><span class="sect">障害のある人を支える仕組み</span><span class="det">障害者総合支援法と障害福祉サービス／難病と障害福祉／関連法のマップ。</span></li>
+                <li><span class="secn">3</span><span class="sect">差別解消法と医療の変遷</span><span class="det">権利条約→制定→施行→改正→義務化／3つの柱／医療向けガイドラインの概要（③へ橋渡し）。</span></li>
+                <li><span class="secn">4</span><span class="sect">合理的配慮の基本と課題</span><span class="det">定義・3要件／不当な差別との違い／建設的対話／環境整備との関係／現場の課題。</span></li>
+                <li><span class="secn">5</span><span class="sect">かかりつけ医の実務</span><span class="det">診断書・意見書の概観（手帳・障害年金・自立支援医療・難病等）と留意点。<b>※現行様式は要確認。</b></span></li>
+                <li class="end"><span class="e">確認テスト 4〜6問</span><span class="e">症例ドリル：配慮の申し出と「過重な負担」の判断</span><span class="e">文献</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- ② -->
+          <div class="spec-item i2">
+            <div class="hd"><span class="id">②</span><span class="ti">医療機関で直面する困りごとと合理的配慮（障害別）</span><span class="role">各論</span></div>
+            <div class="bd">
+              <p class="aim"><b>ねらい：</b>障害種別ごとの「困りごと→合理的配慮」を実装可能な粒度で示す。本ハンドブックPART 2・3が直接の素材。</p>
+              <ul class="outline">
+                <li><span class="secn">0</span><span class="sect">総論：4つの落とし穴</span><span class="det">見えない障害／医師の態度／診断の見落とし／設備があっても使われない。各障害は「困りごと→配慮」で統一。</span></li>
+                <li><span class="secn">1</span><span class="sect">感覚・コミュニケーションの障害</span><span class="det">視覚／聴覚／盲ろう／言語（構音・失語）。</span></li>
+                <li><span class="secn">2</span><span class="sect">肢体不自由・内部障害（病弱・虚弱）</span><span class="det">車椅子・杖（移乗・診察台・体重測定）／内部障害（心・呼吸・腎・オストミー・在宅酸素等）。</span></li>
+                <li><span class="secn">3</span><span class="sect">発達・知的・精神の障害</span><span class="det">発達（ASD/ADHD/LD）／知的（easy-read）／精神（統合失調症・気分・依存症）。</span></li>
+                <li class="end"><span class="e">確認テスト 5〜7問</span><span class="e">症例ドリル：聴覚障害の救急／ASDの健診／知的障害の腹痛と見落とし回避</span><span class="e">早見表（図）</span><span class="e">文献</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- ③ -->
+          <div class="spec-item i3">
+            <div class="hd"><span class="id">③</span><span class="ti">支援するために必要な取組（障害を問わず共通すること）</span><span class="role">運用</span></div>
+            <div class="bd">
+              <p class="aim"><b>ねらい：</b>②の各論を貫く「共通の作法」と院内運用。個別性に応える土台づくり。</p>
+              <ul class="outline">
+                <li><span class="secn">0</span><span class="sect">総論：共通の構え</span><span class="det">障害別の各論を支える横串の考え方。</span></li>
+                <li><span class="secn">1</span><span class="sect">支援の基本的な考え方</span><span class="det">社会モデル／パーソンセンタード／意思決定支援（代理表明・建設的対話）。</span></li>
+                <li><span class="secn">2</span><span class="sect">院内の体制と支援窓口</span><span class="det">相談窓口／スタッフ間の情報共有（連絡カード）／研修・啓発／地域連携（つなぐ窓口）。</span></li>
+                <li><span class="secn">3</span><span class="sect">心理的安全性と情報の取り扱い</span><span class="det">障害情報の共有と個人情報保護のバランス／安心して配慮を求められる関係づくり。</span></li>
+                <li><span class="secn">4</span><span class="sect">ユニバーサルデザインと環境整備</span><span class="det">UD／バリアフリー／わかりやすい案内／ガイドラインの実務的活用。</span></li>
+                <li><span class="secn">5</span><span class="sect">身体障害者補助犬の受け入れ</span><span class="det">補助犬法／盲導犬・介助犬・聴導犬／医療機関での実践例と誤解。</span></li>
+                <li class="end"><span class="e">確認テスト 4〜6問</span><span class="e">症例ドリル：補助犬同伴の受診／意思表明が困難な患者／情報共有の同意</span><span class="e">文献</span></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ===================== PART 1 ===================== -->
+      <div class="part" id="p1">
+        <div class="part-head"><span class="part-num">PART 1</span><h2>共通基盤 ― 法制度と合理的配慮</h2><span class="tag">主に① ／ 全項目の土台</span></div>
+
+        <section class="block" id="p1-1">
+          <h3 class="h">障害とは何か ― 社会モデルへの転換</h3>
+          <p>かつて障害は「その人の心身にある欠損」と捉えられていました（医学モデル）。現在の国際的な枠組みは<strong>社会モデル</strong>です。障害者基本法も、社会的障壁を「障害がある者にとって日常生活・社会生活を営む上で障壁となる事物・制度・慣行・観念その他一切のもの」と定義し、この考え方を採用しています。</p>
+          <div class="call concept">
+            <span class="lab">社会モデル</span>
+            <p>困難は心身機能だけから生じるのではなく、<strong>社会の側の障壁と相対することで生じる</strong>という捉え方です。WHOの<strong>ICF</strong>（国際生活機能分類）も、心身機能・活動・参加に環境因子を組み合わせて生活機能をとらえます。だからこそ、医療機関の側が障壁を減らせば、同じ障害特性でも困りごとは小さくなります。</p>
+          </div>
+          <p>この視点が重要なのは、法が対象とする障害者が<strong>障害者手帳の所持者に限られない</strong>理由でもあるからです。難病に起因する障害も含まれます。</p>
+        </section>
+
+        <section class="block" id="p1-2">
+          <h3 class="h">障害種別・手帳・等級</h3>
+          <p>障害者基本法は障害を「身体障害、知的障害、精神障害（発達障害を含む）その他の心身の機能の障害（難病に起因するものを含む）」と幅広くとらえます。手帳制度は次の3つに整理できます。</p>
+          <div class="tbl-wrap">
+            <table>
+              <caption>主な手帳制度（概観 ／ 詳細は①で記述）</caption>
+              <thead><tr><th>手帳</th><th>対象</th><th>等級の例</th></tr></thead>
+              <tbody>
+                <tr><td class="k">身体障害者手帳</td><td>視覚・聴覚・肢体不自由・内部障害 等</td><td>1〜6級（重度ほど数字が小さい）</td></tr>
+                <tr><td class="k">療育手帳</td><td>知的障害</td><td>自治体により名称・区分が異なる</td></tr>
+                <tr><td class="k">精神障害者保健福祉手帳</td><td>精神障害（発達障害・高次脳機能障害を含む）</td><td>1〜3級</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">※ 高次脳機能障害は精神障害に含まれます。等級・判定基準は制度改定があり得るため、①の本文化の際は現行基準を確認してください。</p>
+        </section>
+
+        <section class="block wide" id="p1-3">
+          <h3 class="h">関連法のマップと、差別解消法の変遷</h3>
+          <p>医療現場に関わる障害関連法を、まず地図として押さえます。</p>
+          <div class="tbl-wrap">
+            <table>
+              <caption>かかりつけ医に関係する主な法律</caption>
+              <thead><tr><th>法律</th><th>医療現場での要点</th></tr></thead>
+              <tbody>
+                <tr><td class="k">障害者基本法</td><td>差別禁止・合理的配慮の基本理念。社会的障壁を定義。</td></tr>
+                <tr><td class="k">障害者差別解消法</td><td><b>不当な差別的取扱いの禁止</b>と<b>合理的配慮の提供</b>。2024年4月から事業者の合理的配慮が法的義務に。</td></tr>
+                <tr><td class="k">身体障害者補助犬法</td><td>病院など不特定多数が利用する施設は補助犬の同伴受け入れ義務（③で詳述）。</td></tr>
+                <tr><td class="k">障害者虐待防止法</td><td>医療機関の管理者に虐待防止措置の義務。"子ども扱い"や威圧的対応も人権の問題。</td></tr>
+                <tr><td class="k">障害者総合支援法</td><td>障害福祉サービスの根拠。難病等も対象（①で詳述）。</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4 class="sh">差別解消法 ― ここまでの歩み</h4>
+          <ul class="timeline">
+            <li><span class="yr">2006年</span><span class="ev">国連で障害者権利条約を採択（合理的配慮の否定も「差別」と定義）。</span></li>
+            <li><span class="yr">2013年</span><span class="ev">障害者差別解消法 制定・公布。</span></li>
+            <li><span class="yr">2014年</span><span class="ev">日本が障害者権利条約を批准。</span></li>
+            <li><span class="yr">2016年</span><span class="ev">障害者差別解消法 施行。事業者の合理的配慮は当初「努力義務」。</span></li>
+            <li><span class="yr">2021年</span><span class="ev">改正法 成立（事業者の合理的配慮を義務化）。</span></li>
+            <li class="hot"><span class="yr">2024年4月</span><span class="ev">改正法 施行 ― <strong>事業者（医療機関を含む）の合理的配慮が法的義務に。</strong></span></li>
+            <li><span class="yr">2025年</span><span class="ev">国の相談窓口「つなぐ窓口」本格運用。2025年9月から手話による相談も開始。</span></li>
+          </ul>
+          <div class="call evidence">
+            <span class="lab">数値の補足</span>
+            <p>違反に直接の罰則はありませんが、違反を繰り返し自主的改善が困難な場合は報告徴収・助言・指導・勧告の対象となり、報告拒否・虚偽報告には20万円以下の過料があります。</p>
+            <span class="src">出典：内閣府・厚生労働省「障害者差別解消法」関連資料、医療関係事業者向け対応指針</span>
+          </div>
+        </section>
+
+        <section class="block" id="p1-4">
+          <h3 class="h">合理的配慮 ― 要件と判断の流れ</h3>
+          <p>まず3つの行為を区別します。</p>
+          <ul class="clean">
+            <li><strong>不当な差別的取扱い（禁止）</strong>：正当な理由なく、障害を理由に診療を拒否する・後回しにする・条件を付けること。</li>
+            <li><strong>合理的配慮（提供義務）</strong>：障害者から障壁除去の意思表明があり、過重な負担でないとき、必要かつ合理的な調整を行うこと。</li>
+            <li><strong>環境の整備（努力義務）</strong>：不特定多数を想定した事前の改善（バリアフリー・情報保障・研修など）。</li>
+          </ul>
+          <div class="call concept">
+            <span class="lab">合理的配慮の3要件</span>
+            <p>事業者に求められる「必要かつ合理的な配慮」は、次を満たす範囲とされます。</p>
+            <ul class="clean">
+              <li>本来の業務に付随する範囲であること。</li>
+              <li>障害のない人と<strong>同等の機会</strong>を提供するためのものであること。</li>
+              <li>事業の目的・内容・機能の<strong>本質的な変更には及ばない</strong>こと。</li>
+            </ul>
+            <p style="margin-top:8px;">加えて、<strong>意思の表明</strong>があり、提供が<strong>過重な負担でない</strong>ことが前提です。</p>
+          </div>
+
+          <h4 class="sh">現場での判断フロー</h4>
+          <div class="flow">
+            <div class="step"><span class="n">STEP 1</span><b>意思の表明</b><span>言語・筆談・手話・身ぶり等。本人が困難なら家族・支援者の代理表明も含む。</span></div>
+            <div class="step"><span class="n">STEP 2</span><b>過重な負担か検討</b><span>5要素で個別・客観的に。漠然とした懸念で断らない。</span></div>
+            <div class="step"><span class="n">STEP 3</span><b>建設的対話</b><span>代替案も含め一緒に検討。"できない"で終えない。</span></div>
+            <div class="step"><span class="n">STEP 4</span><b>提供 or 理由説明</b><span>提供／代替策の提案／難しい場合は理由を説明し理解を得る。</span></div>
+          </div>
+          <div class="call concept">
+            <span class="lab">過重な負担の5要素</span>
+            <p>負担が過重かどうかは、<strong>①事務・事業への影響の程度 ②実現可能性（物理的・技術的・人的制約） ③費用・負担の程度 ④事務・事業規模 ⑤財務状況</strong>を、個別の場面ごとに総合的・客観的に判断します。「具体的に検討せずに拡大解釈して断る」ことは法の趣旨に反します。</p>
+          </div>
+          <div class="call spec">
+            <span class="lab">①の執筆メモ</span>
+            <p>この判断フローと5要素は<strong>①の中核図</strong>として作図候補。②③からも参照できる「共有図」にすると、3項目の一貫性が出て字数も節約できます。「過重な負担」を誤って広げると差別になりうる、という点を症例ドリルで体感させると効果的です。</p>
+          </div>
+        </section>
+
+        <section class="block" id="p1-5">
+          <h3 class="h">かかりつけ医の実務 ― 診断書・意見書</h3>
+          <p>障害のある人を支える制度の多くは、医師の<strong>診断書・意見書</strong>が起点になります。①では、かかりつけ医が関わりうる書類の全体像を概観します（各様式の細部ではなく「どんな場面で何が必要か」を示すと、全医師向けのレベルに合います）。</p>
+          <ul class="clean">
+            <li>身体障害者手帳・精神障害者保健福祉手帳の診断書／知的障害の判定</li>
+            <li>障害年金の診断書</li>
+            <li>自立支援医療（精神通院・更生・育成）の意見書</li>
+            <li>難病の臨床調査個人票</li>
+            <li>特別児童扶養手当、おむつ使用証明 など</li>
+          </ul>
+          <div class="call verify">
+            <span class="lab">要確認</span>
+            <p>診断書の<strong>様式・記載要件・申請先は制度改定や自治体で変わります</strong>。①の本文化では、具体名・様式は「現行のものを参照」と注記し、最新の公式情報を確認してください（ハルシネーション防止）。</p>
+          </div>
+        </section>
+      </div>
+
+      <!-- ===================== PART 2 ===================== -->
+      <div class="part" id="p2">
+        <div class="part-head"><span class="part-num">PART 2</span><h2>4つの落とし穴 ― 各論の前に</h2><span class="tag">②の総論の核</span></div>
+
+        <section class="block">
+          <p class="lead">②を「配慮の項目リスト」にとどめないために、最初にこの4点を提示します。合理的配慮は<strong>スロープや手すりの話に限りません</strong>。コミュニケーション・態度・情報保障の障壁こそが健康格差を生んでいる、というエビデンスを示すと、各論が活きます。</p>
+
+          <h3 class="h"><span class="kicker">落とし穴 1</span>外見からわからない障害が多い ―「見えない障害」</h3>
+          <p>聴覚障害・内部障害・発達障害・高次脳機能障害・精神障害などは、見た目では困りごとが伝わりません。本人が言い出しにくい場面も多く、<strong>配慮の必要性に気づかれないまま</strong>不利益が生じます。受付票への連絡カードや事前共有など、"気づける仕組み"が鍵になります。</p>
+
+          <h3 class="h"><span class="kicker">落とし穴 2</span>医師の態度というバリア</h3>
+          <div class="call evidence">
+            <span class="lab">エビデンス</span>
+            <p>米国の医師調査では、<strong>82.4%</strong>が「重度の障害がある人は障害のない人より生活の質が低い」と回答し、<strong>同等の医療を提供できると強く自信を持つ医師は40.7%</strong>にとどまりました。重要なのは、これが<strong>当事者の主観的QOLと大きく乖離</strong>している点です。医師の思い込みは、禁煙指導や検診の勧奨を控えるといった形で診療に影響します。</p>
+            <span class="src">出典：Iezzoni LI, et al. Health Aff (Millwood). 2021;40(2):297-306.</span>
+          </div>
+
+          <h3 class="h"><span class="kicker">落とし穴 3</span>診断の見落とし（diagnostic overshadowing）</h3>
+          <div class="call pitfall">
+            <span class="lab">最重要の安全概念</span>
+            <p>身体症状を「障害のせい」と早合点して精査しない現象です。知的障害・精神障害のある人で起こりやすく、<strong>WHOは両者の平均余命の短さの一因を診断の見落としに帰しています</strong>。新しい行動の出現や既存行動の増悪は、身体疾患のサインかもしれない――この視点を②全体に通します。</p>
+            <span class="src">出典：Reiss S, et al. 1982／Mason J, Scior K. J Appl Res Intellect Disabil. 2004／WHO</span>
+          </div>
+
+          <h3 class="h"><span class="kicker">落とし穴 4</span>設備・機器があっても「使われない」</h3>
+          <div class="call evidence">
+            <span class="lab">エビデンス</span>
+            <p>専門診療所の<strong>約22%</strong>が車椅子患者に対応できないと回答し、高さ調整できない診察台・車椅子非対応の体重計・立位が必要なマンモグラフィが障壁になります。さらに、<strong>機器があっても使わず車椅子上で診察してしまう</strong>例が報告されており、設備だけでは不十分で、スタッフの研修と意識が伴って初めて機能します。</p>
+            <span class="src">出典：Lagu T, et al. 2013／Lagu T, Iezzoni LI, Lindenauer PK. N Engl J Med. 2014;370(19):1847-51／Agaronnik N, et al. Arch Phys Med Rehabil. 2019</span>
+          </div>
+        </section>
+      </div>
+
+      <!-- ===================== PART 3 ===================== -->
+      <div class="part" id="p3">
+        <div class="part-head"><span class="part-num">PART 3</span><h2>障害種別ガイド</h2><span class="tag">②の各論の核</span></div>
+
+        <section class="block wide" id="p3-0">
+          <p class="lead">必須学修項目のグルーピング（感覚・コミュニケーション ／ 肢体不自由・内部 ／ 発達・知的・精神）に沿って、各障害を「<strong>困りごと → 合理的配慮 → エビデンス</strong>」で示します。まず横断の早見表で、医療場面ごとの配慮を俯瞰します。</p>
+          <div class="tbl-wrap">
+            <table>
+              <caption>図候補：障害 × 医療場面 配慮 早見表（②の共有図／③からも参照）</caption>
+              <thead><tr><th>場面</th><th>視覚</th><th>聴覚</th><th>肢体不自由</th><th>知的・発達</th></tr></thead>
+              <tbody>
+                <tr><td class="k">受付・案内</td><td>音声案内・代読／声かけ</td><td>文字呼び出し・連絡カード</td><td>段差解消・通路幅</td><td>絵記号・ゆっくり説明</td></tr>
+                <tr><td class="k">待合</td><td>誘導・物の位置を変えない</td><td>順番を視覚表示</td><td>車椅子スペース</td><td>静かな場所・待ち時間短縮</td></tr>
+                <tr><td class="k">問診・説明</td><td>具体的な言葉（指示代名詞を避ける）</td><td>筆談・手話通訳・口元を見せる</td><td>目線を合わせる</td><td>易しい言葉・写真・支援者同席</td></tr>
+                <tr><td class="k">診察・検査</td><td>触れる前に声かけ</td><td>視覚的に手順提示</td><td>移乗介助・診察台の高さ</td><td>見通しの提示・予測可能に</td></tr>
+                <tr><td class="k">会計・次回</td><td>音声・拡大文字</td><td>文書で確認</td><td>動線配慮</td><td>要点メモ・リマインド</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">※ 早見表は概観です。実際には「同じ障害でも程度で配慮が異なる」ため、ひとくくりにせず個別に検討します（②本文で必ず明記）。</p>
+        </section>
+
+        <!-- 3.1 感覚・コミュニケーション -->
+        <section class="block wide" id="p3-1">
+          <h3 class="h">3.1 ｜ 感覚・コミュニケーションの障害</h3>
+          <div class="dgrid">
+            <div class="dcard">
+              <div class="top"><h4><span class="dot"></span>視覚障害（視力・視野）</h4></div>
+              <div class="body">
+                <div class="row"><span class="rl">困りごと</span><span class="trouble">案内表示・問診票・同意書が読めない。院内移動。明るさの変化への対応。</span></div>
+                <div class="row"><span class="rl">合理的配慮</span><div class="care"><ul><li>情報の代替：音声・点字・拡大文字・テキストデータ、代読・代筆</li><li>声かけは前から名乗る／触れる前に一言</li><li>「それ・あれ」を避け「あなたの正面に」と具体的に</li><li>物の位置を変えない／弱視は照明に配慮</li></ul></div></div>
+                <div class="evi"><span class="rl">補足</span>中途受障では白杖歩行や点字触読が難しい人も多く、点字が読める前提に立たない。</div>
+              </div>
+            </div>
+
+            <div class="dcard">
+              <div class="top"><h4><span class="dot"></span>聴覚障害</h4></div>
+              <div class="body">
+                <div class="row"><span class="rl">困りごと</span><span class="trouble">音声呼び出しに気づかない。音声説明だけで情報が届かない。<b>外見からわかりにくい</b>。</span></div>
+                <div class="row"><span class="rl">合理的配慮</span><div class="care"><ul><li>文字呼び出し・筆談・図解</li><li>手話通訳・要約筆記／磁気誘導ループ</li><li>口元・表情が見えるよう正面で、必要時マスクを外す</li><li>音声→文字変換アプリの併用</li></ul></div></div>
+                <div class="evi"><span class="rl">エビデンス</span>コミュニケーション不足で予防医療（がん検診・ワクチン）の受診が減り、誤診リスクも上がる。模擬患者研究では受診予約のアクセス自体が劣っていた。<b>手話を第一言語とする人では筆談が万能ではなく、有資格の手話通訳が要る場面がある。</b><br><span class="src">McKee MM ほか／Schniedewind E, et al. JAMA Netw Open／James TG, et al. Qual Health Res. 2022</span></div>
+              </div>
+            </div>
+
+            <div class="dcard">
+              <div class="top"><h4><span class="dot"></span>盲ろう（視覚＋聴覚の重複）</h4></div>
+              <div class="body">
+                <div class="row"><span class="rl">困りごと</span><span class="trouble">単独の視覚・聴覚障害向けの対応では届かない。情報から孤立しやすい。</span></div>
+                <div class="row"><span class="rl">合理的配慮</span><div class="care"><ul><li>触手話・指点字・手書き文字など、本人の手段に合わせる</li><li>言葉だけでなく、人数・部屋の様子など視覚的・聴覚的情報も意識的に言語化</li><li>盲ろう者支援の専門機関に相談</li></ul></div></div>
+              </div>
+            </div>
+
+            <div class="dcard">
+              <div class="top"><h4><span class="dot"></span>言語の障害（構音障害・失語症）</h4></div>
+              <div class="body">
+                <div class="row"><span class="rl">困りごと</span><span class="trouble">構音障害＝発話が聞き取りにくい。失語症＝「聞く・話す・読む・書く」のいずれかに障害（知的低下ではない）。</span></div>
+                <div class="row"><span class="rl">合理的配慮</span><div class="care"><ul><li>ゆっくり短い文で、顔を見て話す</li><li>「はい／いいえ」で答えられる聞き方</li><li>絵・写真・実物・身ぶり・カレンダー等を併用</li><li>会話補助装置の活用も検討</li></ul></div></div>
+                <div class="evi"><span class="rl">注意</span>失語症は理解力の問題と誤解されやすい。子ども扱いをしない。</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3.2 肢体・内部 -->
+        <section class="block wide" id="p3-2">
+          <h3 class="h">3.2 ｜ 肢体不自由・内部障害（病弱・虚弱）</h3>
+          <div class="dgrid">
+            <div class="dcard">
+              <div class="top"><h4><span class="dot"></span>肢体不自由（車椅子・杖）</h4></div>
+              <div class="body">
+                <div class="row"><span class="rl">困りごと</span><span class="trouble">段差・移動。診察台への移乗。体重測定。車椅子上での不完全な診察。</span></div>
+                <div class="row"><span class="rl">合理的配慮</span><div class="care"><ul><li>段差解消・移乗介助・高さ調整できる診察台</li><li>車椅子対応の体重計／机の高さ・動線</li><li>目線を合わせて会話</li><li>脊髄損傷は体温調節障害に配慮（室温）</li></ul></div></div>
+                <div class="evi"><span class="rl">エビデンス</span>車椅子使用者の自己申告体重は実際より過小評価され、BMI誤分類や体重依存の投薬量・妊婦管理の誤りにつながる。設備があっても使われない問題に注意。<br><span class="src">Iezzoni LI ほか／Agaronnik N, et al. 2019／NEJM "Axes of Access" 2014</span></div>
+              </div>
+            </div>
+
+            <div class="dcard">
+              <div class="top"><h4><span class="dot"></span>内部障害</h4></div>
+              <div class="body">
+                <div class="row"><span class="rl">困りごと</span><span class="trouble">心・呼吸・腎・膀胱直腸・小腸・肝・HIV免疫の機能障害。<b>外見からわからず</b>、易疲労・長時間の立位が困難。</span></div>
+                <div class="row"><span class="rl">合理的配慮</span><div class="care"><ul><li>オストミー（人工肛門・膀胱）対応の設備</li><li>透析患者の通院配慮／呼吸器障害は楽な姿勢でゆっくり</li><li>在宅酸素・携帯ボンベの理解</li><li>ペースメーカーへの電磁干渉に注意</li></ul></div></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3.3 発達・知的・精神 -->
+        <section class="block wide" id="p3-3">
+          <h3 class="h">3.3 ｜ 発達・知的・精神の障害</h3>
+          <div class="dgrid">
+            <div class="dcard">
+              <div class="top"><h4><span class="dot"></span>発達障害（ASD／ADHD／LD）</h4></div>
+              <div class="body">
+                <div class="row"><span class="rl">困りごと</span><span class="trouble">ASD＝感覚過敏（待合の光・音）、予測がつかない状況での不安、コミュニケーション様式の差。ADHD＝待ち時間・気の散りやすさ。LD＝読み書きの困難。</span></div>
+                <div class="row"><span class="rl">合理的配慮</span><div class="care"><ul><li>静かな待機場所・待合の回避／照明の調整</li><li>肯定的・具体的・視覚的な説明、見通しの提示</li><li>短く明確な指示（ADHD）／読みやすい資料（LD）</li><li>本人をよく知る人にコツを聞く</li></ul></div></div>
+                <div class="evi"><span class="rl">エビデンス</span>感覚過負荷とコミュニケーションの壁が受診を妨げる。実用ツールに<b>AHAT（Autism Healthcare Accommodations Tool）</b>＝患者が記入し個別の配慮を医師に提示。「双方向の理解のズレ（二重共感問題）」という視点が有用。<br><span class="src">Strömberg M, et al. Autism Adulthood. 2022／Shaw SCK, et al. Autism. 2024／Nicolaidis C ほか（AHAT）</span></div>
+              </div>
+            </div>
+
+            <div class="dcard">
+              <div class="top"><h4><span class="dot"></span>知的障害</h4></div>
+              <div class="body">
+                <div class="row"><span class="rl">困りごと</span><span class="trouble">言葉の説明の理解が難しい。症状を訴えにくい。意思表明の困難。</span></div>
+                <div class="row"><span class="rl">合理的配慮</span><div class="care"><ul><li>ゆっくり丁寧に・漢字を減らしルビ</li><li><b>easy-read（わかりやすい）資料</b>・写真・ピクトグラム</li><li>本人をよく知る支援者の同席</li><li>診察時間を長めに確保</li></ul></div></div>
+                <div class="evi"><span class="rl">エビデンス（本テーマで最重要）</span>英国LeDeRで学習障害のある人の死亡の<b>約4割が回避可能</b>（一般集団は約22%）、平均して<b>約20年早く死亡</b>。早期診断・治療で防げる「治療可能な死亡」のリスクは大幅に高い。診断の見落とし回避と合理的調整が鍵。<br><span class="src">LeDeR 2022／CIPOLD（Heslop ほか 2013）／デンマーク全国コホート, Eur J Public Health 2024</span></div>
+              </div>
+            </div>
+
+            <div class="dcard">
+              <div class="top"><h4><span class="dot"></span>精神障害（統合失調症・気分障害・依存症）</h4></div>
+              <div class="body">
+                <div class="row"><span class="rl">困りごと</span><span class="trouble">一度に多くの情報で混乱。ストレス・環境変化への脆弱性。<b>身体的健康の過小診断・過小治療</b>。</span></div>
+                <div class="row"><span class="rl">合理的配慮</span><div class="care"><ul><li>情報は紙で整理し、ゆっくり具体的に</li><li>症状が強い時は無理をさせず休養・受診を促す</li><li>自殺をうかがわせる言動には安全に配慮し速やかに専門家へ</li><li>身体科と精神科の連携（フラグメント化を防ぐ）</li></ul></div></div>
+                <div class="evi"><span class="rl">エビデンス</span>重度精神疾患のある人は一般集団より<b>15〜20年早く死亡</b>し、<b>死因の約7割が身体疾患</b>（心血管疾患の死亡率は約2倍）。NHSイングランドは2024年に「最大級の健康格差」と表明。動悸・呼吸困難が誤解される<b>診断の見落とし</b>が一因。<br><span class="src">Goldfarb M, et al. JACC. 2022／Eur Heart J. 2024／診断の格差 systematic review, eClinicalMedicine 2025</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="call spec">
+            <span class="lab">②の執筆メモ</span>
+            <p>3項目中いちばんボリュームが出やすいパートです。各障害は「<strong>困りごと3〜4点＋配慮3〜5点＋エビデンス1〜2点</strong>」に揃えると過大化を防げます。高次脳機能障害・てんかん・難病は、紙幅に応じて簡潔に触れるか相互参照に。<strong>認知症は高齢者項目へ譲る</strong>のを忘れずに。</p>
+          </div>
+        </section>
+      </div>
+
+      <!-- ===================== PART 4 ===================== -->
+      <div class="part" id="p4">
+        <div class="part-head"><span class="part-num">PART 4</span><h2>共通の取組・運用</h2><span class="tag">③の核</span></div>
+
+        <section class="block">
+          <p class="lead">②の各論を貫く「共通の作法」と院内運用です。個別性に応えるための<strong>土台づくり</strong>を扱います。</p>
+
+          <h3 class="h">4.1 支援の基本的な考え方 ― 意思決定支援</h3>
+          <p>社会モデルとパーソンセンタードを基本に、<strong>意思決定支援</strong>を中心に据えます。本人の意思表明が難しい場合、家族・支援者・法定代理人による<strong>代理表明</strong>も意思表明に含まれます。意思表明がなくても障壁除去が明らかなときは、配慮を提案するために建設的対話を働きかけることが望まれます。</p>
+
+          <h3 class="h">4.2 院内の体制と支援窓口</h3>
+          <ul class="clean">
+            <li><strong>相談窓口</strong>の整備（既存の苦情解決体制の活用も可）。対面・電話・FAX・メールなど多様な手段。</li>
+            <li><strong>スタッフ間の情報共有</strong>：外見でわかりにくい障害は受付票に連絡カードを添付。予約時に申し出のあった障害特性を事前共有。</li>
+            <li><strong>研修・啓発</strong>：差別は知識・理解の不足から生じる。虐待防止と併せた研修が望まれる。</li>
+            <li><strong>地域連携</strong>：障害者差別解消支援地域協議会、国の「つなぐ窓口」。</li>
+          </ul>
+
+          <h3 class="h">4.3 心理的安全性と情報の取り扱い</h3>
+          <p>障害情報の共有は配慮の前提ですが、<strong>個人情報保護とのバランス</strong>と本人の同意が必要です。患者が<strong>安心して配慮を求められる関係</strong>づくり、そして「大人の患者に幼児の言葉で接する」「本人を無視して付添者だけに話す」といった<strong>尊厳を損なう対応の回避</strong>が、心理的安全性の土台になります。</p>
+
+          <h3 class="h">4.4 ユニバーサルデザインと環境整備</h3>
+          <p>合理的配慮（個別対応）は、あらかじめ整えた<strong>環境整備</strong>を土台に成り立ちます。バリアフリー（段差解消・オストメイト対応・滑りにくい床・見やすい表示・車椅子対応カウンター）と、わかりやすい案内・情報保障を、UDの発想で進めます。③では<strong>「医療関係事業者向けガイドライン」を実務ツールとして使う</strong>方法（自院の点検リスト的活用）を示すと、①の概念的説明と差別化できます。</p>
+
+          <h3 class="h">4.5 身体障害者補助犬の受け入れ</h3>
+          <div class="call concept">
+            <span class="lab">補助犬</span>
+            <p>盲導犬・介助犬・聴導犬は身体障害者補助犬法に基づき認定され、特別な訓練を受けています。<strong>病院など不特定多数が利用する民間施設は受け入れ義務</strong>があり、正当な理由のない同伴拒否は不当な差別的取扱いになりえます。「衛生上だめ」という思い込みは誤解で、補助犬の行動・健康はユーザーが管理しています。③では受け入れの<strong>実践例とよくある誤解</strong>を具体的に示します。</p>
+          </div>
+        </section>
+      </div>
+
+      <!-- ===================== PART 5 ===================== -->
+      <div class="part" id="p5">
+        <div class="part-head"><span class="part-num">PART 5</span><h2>一次文献リスト</h2><span class="tag">PubMed・主要ガイドライン優先／新しい順</span></div>
+
+        <section class="block wide">
+          <p class="lead">一次文献・主要ガイドラインを優先し、出版年の新しいものを上に置いています。②の臨床的裏づけはこのリストが核です。①は法令・厚労省指針、③は厚労省指針＋補助犬法が軸になります。</p>
+
+          <div class="refgrp">
+            <h4>法制度・公的指針（日本）</h4>
+            <ol class="refs">
+              <li><span class="reftag">指針</span>厚生労働省. <b>医療分野における事業者が講ずべき障害を理由とする差別を解消するための措置に関する対応指針（医療関係事業者向けガイドライン）</b>. 平成28年1月 厚生労働大臣決定.</li>
+              <li><span class="reftag">方針</span>内閣府. <b>障害を理由とする差別の解消の推進に関する基本方針</b>（令和5年改定）.</li>
+              <li><span class="reftag">法令</span><b>障害を理由とする差別の解消の推進に関する法律</b>（平成25年法律第65号、令和3年改正、令和6年4月施行）.</li>
+            </ol>
+          </div>
+
+          <div class="refgrp">
+            <h4>横断（医師の態度・健康格差・機器）</h4>
+            <ol class="refs">
+              <li>Iezzoni LI, et al. Physicians' Perceptions of People With Disability and Their Health Care. <span class="j">Health Aff (Millwood)</span>. 2021;40(2):297-306.</li>
+              <li>Iezzoni LI, et al. US Physicians' Knowledge About the ADA and Accommodation of Patients With Disability. <span class="j">Health Aff</span>. 2022;41(1):96-104.</li>
+              <li>Lagu T, Iezzoni LI, Lindenauer PK. The Axes of Access — Improving Care for Patients with Disabilities. <span class="j">N Engl J Med</span>. 2014;370(19):1847-1851.</li>
+              <li>Agaronnik N, et al. Accessibility of Medical Diagnostic Equipment for Patients With Disability: Observations From Physicians. <span class="j">Arch Phys Med Rehabil</span>. 2019;100(11):2032-2038.</li>
+            </ol>
+          </div>
+
+          <div class="refgrp">
+            <h4>診断の見落とし（diagnostic overshadowing）</h4>
+            <ol class="refs">
+              <li>Hallyburton A. Diagnostic overshadowing: An evolutionary concept analysis on the misattribution of physical symptoms to pre-existing psychological illnesses. <span class="j">J Psychiatr Ment Health Nurs</span>. 2022.</li>
+              <li>Mason J, Scior K. 'Diagnostic Overshadowing' Amongst Clinicians Working with People with Intellectual Disabilities in the UK. <span class="j">J Appl Res Intellect Disabil</span>. 2004;17:85-90.</li>
+            </ol>
+          </div>
+
+          <div class="refgrp">
+            <h4>聴覚障害</h4>
+            <ol class="refs">
+              <li>James TG, et al. "They're Not Willing To Accommodate Deaf Patients": Communication Experiences of Deaf ASL Users in the Emergency Department. <span class="j">Qual Health Res</span>. 2022;32(1):48-63.</li>
+              <li>Buning GE, James TG, Richards B, McKee MM. Self-Reported Accommodation Needs for Patients with Disabilities in Primary Care. <span class="j">Jt Comm J Qual Patient Saf</span>. 2024;50(1):59-65.</li>
+              <li>Schniedewind E, Lindsay RP, Snow S. Comparison of access to primary care medical and dental appointments between simulated patients who were deaf and patients who could hear. <span class="j">JAMA Netw Open</span>.</li>
+            </ol>
+          </div>
+
+          <div class="refgrp">
+            <h4>知的障害（死亡・合理的調整）</h4>
+            <ol class="refs">
+              <li>NHS England. <b>LeDeR（Learning from lives and deaths of people with a learning disability and autistic people）annual report 2022</b>（回避可能な死 約4割）.</li>
+              <li>Potentially avoidable mortality among adults with intellectual disability（デンマーク全国コホート）. <span class="j">Eur J Public Health</span>. 2024;34(6):1225.</li>
+              <li>Heslop P, et al. CIPOLD（Confidential Inquiry into Premature Deaths of People with Learning Disabilities）. 2013.</li>
+            </ol>
+          </div>
+
+          <div class="refgrp">
+            <h4>発達障害（ASD）</h4>
+            <ol class="refs">
+              <li>Shaw SCK, et al. Barriers to healthcare and a 'triple empathy problem' may lead to adverse outcomes for autistic adults. <span class="j">Autism</span>. 2024;28(7):1746-1757.</li>
+              <li>Mason D, et al. A Systematic Review of What Barriers and Facilitators Prevent and Enable Physical Healthcare Services Access for Autistic Adults. <span class="j">J Autism Dev Disord</span>. 2019;49(8):3387-3400.</li>
+              <li>Strömberg M, et al. Experiences of Sensory Overload and Communication Barriers by Autistic Adults in Health Care Settings. <span class="j">Autism Adulthood</span>. 2022;4(1):66-75.</li>
+            </ol>
+          </div>
+
+          <div class="refgrp">
+            <h4>精神障害（身体的健康）</h4>
+            <ol class="refs">
+              <li>Diagnostic inequalities relating to physical healthcare among people with mental health conditions: a systematic review. <span class="j">eClinicalMedicine</span>. 2025.</li>
+              <li>Goldfarb M, De Hert M, et al. Severe Mental Illness and Cardiovascular Disease: JACC State-of-the-Art Review. <span class="j">J Am Coll Cardiol</span>. 2022;80(9):918-933.</li>
+              <li>Severe mental illness: cardiovascular risk assessment and management. <span class="j">Eur Heart J</span>. 2024;45(12):987.</li>
+            </ol>
+          </div>
+          <p class="note">※ 書誌情報はレイアウト時に学会側で整理されます。本文・図表中の参照箇所と対応づくよう、執筆時に通し番号を付けてください。リストは随時、より新しい総説・原著に更新を。</p>
+        </section>
+      </div>
+
+      <!-- ===================== PART 6 ===================== -->
+      <div class="part" id="p6">
+        <div class="part-head"><span class="part-num">PART 6</span><h2>執筆チェックリスト</h2><span class="tag">提出前に</span></div>
+        <section class="block wide">
+          <ul class="checklist">
+            <li><span class="box"></span><span class="txt"><b>必須学修項目を満たしているか</b><span>教材作成ガイド（説明会資料 p.21）の各項目に対応しているか。</span></span></li>
+            <li><span class="box"></span><span class="txt"><b>レベルは「全医師向け」か</b><span>家庭医療専門医レベルではなく、かかりつけ機能に関わる全医師に必要な知識に絞れているか。</span></span></li>
+            <li><span class="box"></span><span class="txt"><b>3項目間の重複がないか</b><span>法・ガイドライン・環境整備・補助犬の振り分け（PART 0）どおりか。認知症を②で扱っていないか。</span></span></li>
+            <li><span class="box"></span><span class="txt"><b>相互参照を置いたか</b><span>①末→②③へ、②冒頭→①へ、③冒頭→②へ、各一文。</span></span></li>
+            <li><span class="box"></span><span class="txt"><b>確認テスト＋症例ドリルがあるか</b><span>テキスト＋確認テスト、症例ドリル＋解説の形式になっているか。</span></span></li>
+            <li><span class="box"></span><span class="txt"><b>文末は「ですます調」か</b></span></li>
+            <li><span class="box"></span><span class="txt"><b>字数 10,000〜15,000字か</b><span>図表は1点≒500字で換算。各図表にタイトル・説明・参照箇所。</span></span></li>
+            <li><span class="box"></span><span class="txt"><b>文献は一次文献・新しい年次か</b><span>本文・図表の参照箇所と文献リストが対応しているか。</span></span></li>
+            <li><span class="box"></span><span class="txt"><b>転載の許諾は大丈夫か</b><span>他文献の図表は原典コピー添付・許諾。UpToDateは執筆者自身の申請。</span></span></li>
+            <li><span class="box"></span><span class="txt"><b>最新情報を再確認したか</b><span>法制度・診断書様式・統計の現行性（PART 0「要確認」）。</span></span></li>
+          </ul>
+        </section>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <h4>出典・免責</h4>
+    <p>本ハンドブックは、厚生労働省「医療関係事業者向け対応指針」、内閣府・厚生労働省の障害者差別解消法関連資料、各法令、ならびにPubMed掲載の原著・総説に基づいて作成した、執筆者向けの学習・設計用内部資料です。記載は要約であり、原典の正確な文言ではありません。法制度・診断書様式・統計数値は改定されるため、原稿提出前に各一次資料の最新版を必ずご確認ください。引用文献を本文で使用する際は、転載・引用のルール（原典コピー添付・許諾、UpToDateは執筆者申請）に従ってください。</p>
+  </div>
+</footer>
+
+<script>
+  // mobile TOC toggle
+  (function(){
+    var btn=document.querySelector('.nav-toggle'), wrap=document.getElementById('toc');
+    if(btn&&wrap){
+      btn.addEventListener('click',function(){
+        var open=wrap.classList.toggle('open');
+        btn.setAttribute('aria-expanded',open?'true':'false');
+        btn.firstChild.textContent=open?'目次を閉じる ':'目次を開く ';
+      });
+    }
+  })();
+  // scroll-spy
+  (function(){
+    var links=Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+    var map={};
+    links.forEach(function(a){ var id=a.getAttribute('href').slice(1); var el=document.getElementById(id); if(el) map[id]=a; });
+    var targets=Object.keys(map).map(function(id){return document.getElementById(id);});
+    if(!('IntersectionObserver' in window)||!targets.length) return;
+    var current=null;
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          if(current) current.classList.remove('active');
+          var a=map[e.target.id];
+          if(a){ a.classList.add('active'); current=a; }
+        }
+      });
+    },{rootMargin:'-12% 0px -78% 0px', threshold:0});
+    targets.forEach(function(t){io.observe(t);});
+  })();
+</script>
+</body>
+</html>
