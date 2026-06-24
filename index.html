@@ -220,6 +220,32 @@
   footer p{color:#a8d0cc; max-width:80ch;}
   footer a{color:#8fd2cb;}
 
+  /* per-writer briefs (配布用) */
+  .part-num.dist{background:var(--amber);}
+  .toc a.part.brief{color:#9a6322; font-weight:800;}
+  .toc a.part.brief.active{border-left-color:var(--amber); background:var(--amber-tint); color:#7c4f1c;}
+  .brief-intro{background:var(--amber-tint); border:1px solid #ecd6b0; border-radius:12px; padding:16px 20px; box-shadow:var(--shadow);}
+  .brief-intro p{margin:0;}
+  .binfo{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:0 0 14px;}
+  .binfo .cell{background:var(--surface-2); border:1px solid var(--line-soft); border-radius:9px; padding:11px 13px;}
+  .binfo .cell .rl{font-family:var(--font-mono); font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); display:block; margin-bottom:3px;}
+  .binfo .cell .v{font-size:13.5px; color:var(--ink); line-height:1.62;}
+  .must{display:inline-block; font-family:var(--font-mono); font-size:10px; font-weight:600; letter-spacing:.02em; background:var(--teal-tint); color:var(--teal-deep); border:1px solid #bfe0dd; border-radius:5px; padding:1px 7px; margin-left:6px; vertical-align:middle;}
+  .spec-item.i2 .must{background:var(--amber-tint); color:#8a5a1f; border-color:#ecd6b0;}
+  .spec-item.i3 .must{background:var(--slate-tint); color:#3f547a; border-color:#c8d4e6;}
+  .bp-lab{font-family:var(--font-mono); font-size:10.5px; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); margin:16px 0 2px;}
+  ul.bpoints{list-style:none; margin:2px 0 0; padding:0;}
+  ul.bpoints li{position:relative; padding:6px 0 6px 22px; font-size:13.5px; line-height:1.7; border-top:1px solid var(--line-soft);}
+  ul.bpoints li:first-child{border-top:0;}
+  ul.bpoints li::before{content:"▸"; position:absolute; left:2px; top:6px; color:var(--teal);}
+  .spec-item.i2 ul.bpoints li::before{color:var(--amber);}
+  .spec-item.i3 ul.bpoints li::before{color:var(--slate);}
+  .bdrill{margin-top:14px; border-top:1px dashed var(--line); padding-top:12px;}
+  .bdrill .rl{font-family:var(--font-mono); font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--slate); display:block; margin-bottom:5px;}
+  .bdrill ol{margin:0; padding-left:1.3em; font-size:13px; line-height:1.66;}
+  .bdrill ol li{margin:4px 0;}
+  @media (max-width:620px){ .binfo{grid-template-columns:1fr;} }
+
   @media print{
     .sidebar, .nav-toggle, .hero::after{display:none !important;}
     .shell{grid-template-columns:1fr;}
@@ -269,6 +295,12 @@
           <li><a class="sub" href="#p0-2">分担・重複の交通整理</a></li>
           <li><a class="sub" href="#p0-3">共通の執筆ルール</a></li>
           <li><a class="sub" href="#p0-4">①②③ 詳細目次</a></li>
+          <li><a class="part brief" href="#pb">▶ 担当者別 執筆指示書（配布用）</a></li>
+          <li><a class="sub" href="#pb-rules">2つの大原則</a></li>
+          <li><a class="sub" href="#pb-1">① 総論 ― 指示書</a></li>
+          <li><a class="sub" href="#pb-2">② 障害別 ― 指示書</a></li>
+          <li><a class="sub" href="#pb-3">③ 共通 ― 指示書</a></li>
+          <li><a class="sub" href="#pb-ops">テスト設計・責任者運用</a></li>
           <li><a class="part" href="#p1">1 ｜ 共通基盤：法制度と合理的配慮</a></li>
           <li><a class="sub" href="#p1-1">障害とは何か（社会モデル）</a></li>
           <li><a class="sub" href="#p1-2">障害種別・手帳・等級</a></li>
@@ -406,6 +438,178 @@
                 <li class="end"><span class="e">確認テスト 4〜6問</span><span class="e">症例ドリル：補助犬同伴の受診／意思表明が困難な患者／情報共有の同意</span><span class="e">文献</span></li>
               </ul>
             </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ===================== 担当者別 執筆指示書（配布用） ===================== -->
+      <div class="part" id="pb">
+        <div class="part-head"><span class="part-num dist">配布用</span><h2>担当者別 執筆指示書</h2><span class="tag">各担当者は自分のパートへ</span></div>
+
+        <section class="block wide">
+          <div class="brief-intro">
+            <p>このパートは、3人の担当者がそのまま使える「執筆指示書」です。<strong>PART 0 が「全体設計の理解」、ここが「あなたが具体的に何を書くか」</strong>にあたります。担当項目の指示書（①／②／③）と、共通の「2つの大原則」を読めば執筆に入れます。見出しは教材作成ガイド（説明会資料 p.21）の必須学修項目に直結させ、必須項目には <span class="must">必須</span> を付けています。</p>
+          </div>
+        </section>
+
+        <!-- 2大原則 -->
+        <section class="block wide" id="pb-rules">
+          <h3 class="h"><span class="kicker">全員共通</span>2つの大原則</h3>
+          <div class="call concept">
+            <span class="lab">大原則 1 ／ レベルの線引き</span>
+            <p>資料が繰り返すとおり「<strong>家庭医療専門医レベルではなく、かかりつけ機能に関わる全医師に必要な知識に絞る</strong>」。書き手自身が専門医レベルのため、無意識に深掘りしがちです。迷ったら一つの基準で判断します。</p>
+            <p style="margin-top:8px;"><strong>「この記述は“すべてのかかりつけ医が知っておくべき／実践すべき”ことか？」</strong> ― 専門的手技・専門科の細かな鑑別・例外的な薬剤調整は落とします。</p>
+          </div>
+          <div class="call spec">
+            <span class="lab">大原則 2 ／ 整合の契約（3人で守る6項目）</span>
+            <p>別々に書いても一つの三部作になるよう、次を共通ルールにします。詳しい振り分けは PART 0「分担・重複の交通整理」を参照してください。</p>
+            <ol class="clean">
+              <li><strong>用語・定義は①に合わせる</strong>（合理的配慮・社会的障壁・過重な負担 等）。②③は再定義せず1〜2文要約＋①を参照。</li>
+              <li><strong>共有図2点を共通利用</strong>：〔図A〕合理的配慮の判断フロー＋過重な負担5要素（①が作成）／〔図B〕障害×場面 早見表（②が作成）。</li>
+              <li><strong>相互参照の一文を定位置に</strong>：①末→「具体は②、運用は③へ」／②冒頭→「制度の前提は①」／③冒頭→「障害別の具体は②」。</li>
+              <li><strong>ですます調・確認テスト＋症例ドリル・10,000〜15,000字・図表1点≒500字・文献明記</strong>。</li>
+              <li><strong>認知症は②で扱わない</strong>（高齢者項目へ）／<strong>補助犬は③のみ</strong>が扱う。</li>
+              <li><strong>一次文献・新しい年次を優先</strong>（PART 5 を起点に）。</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- ① 指示書 -->
+        <section class="block wide" id="pb-1">
+          <h3 class="h"><span class="kicker">担当 ①</span>総論 ― 執筆指示書</h3>
+          <div class="spec-item i1">
+            <div class="hd"><span class="id">①</span><span class="ti">障害のある人を取り巻く近年の社会変化（総論）</span><span class="role">枠組み</span></div>
+            <div class="bd">
+              <div class="binfo">
+                <div class="cell"><span class="rl">受講後にできること</span><span class="v">障害の定義・制度・法・合理的配慮の枠組みを説明でき、かかりつけ医の実務（診断書等）の全体像を把握している。</span></div>
+                <div class="cell"><span class="rl">字数の目安（計約12,000字）</span><span class="v">導入700／定義・等級2,000／支える仕組み2,500／法の変遷2,000／合理的配慮2,500／実務1,500／テスト・ドリル800</span></div>
+              </div>
+              <ul class="outline">
+                <li><span class="secn">0</span><span class="sect">総論（イントロ）</span><span class="det">なぜ学ぶか：2024年義務化・健康格差は回避可能。</span></li>
+                <li><span class="secn">1</span><span class="sect">障害とは何か／定義と障害等級<span class="must">必須：定義・等級</span></span><span class="det">1-1 医学モデル→社会モデル・ICF／1-2 障害の種別／1-3 障害等級と手帳制度（身体・療育・精神）。</span></li>
+                <li><span class="secn">2</span><span class="sect">障害のある人を支える仕組み<span class="must">必須：関連法・福祉制度・サービス</span></span><span class="det">2-1 障害者総合支援法と障害福祉サービス／2-2 難病と障害福祉／2-3 関連法のマップ。</span></li>
+                <li><span class="secn">3</span><span class="sect">差別解消法と医療の変遷<span class="must">必須：法・ガイドラインの変遷と概要</span></span><span class="det">3-1 権利条約→制定→施行→改正→2024義務化（年表）／3-2 3つの柱／3-3 医療向けガイドラインの概要（実務活用は③へ）。</span></li>
+                <li><span class="secn">4</span><span class="sect">合理的配慮の基本と課題<span class="must">必須：定義・要件・提供・課題／環境整備</span></span><span class="det">4-1 定義と3要件／4-2 不当な差別との違い／4-3 過重な負担と建設的対話〔図A〕／4-4 環境整備との関係／4-5 現場の課題。</span></li>
+                <li><span class="secn">5</span><span class="sect">かかりつけ医に求められる実務<span class="must">必須：診断書作成等の概要</span></span><span class="det">5-1 診断書・意見書の全体像（場面別）／5-2 記載の留意点 ※現行様式は要確認。</span></li>
+                <li><span class="secn">6</span><span class="sect">まとめと確認</span><span class="det">確認テスト＋症例ドリル。</span></li>
+              </ul>
+              <div class="bp-lab">執筆ポイント</div>
+              <ul class="bpoints">
+                <li>②③が参照する<strong>土台</strong>。定義・概念はここで丁寧に。逆に「使い方・各論」は持ち込まない。</li>
+                <li><strong>〔図A〕は①が作り、②③が再利用</strong>する共有資産。ここに労力を集中する価値があります。</li>
+                <li>4-5「課題」は当事者視点を一言（“特別扱いではない”という誤解、現場の負担感）。</li>
+                <li>5の診断書は<strong>様式の丸写しをせず</strong>、「どの場面で何が要るか」の概観＋「現行様式を確認」の注記に。</li>
+                <li>重複回避：ガイドラインは「変遷・概要」まで（実務活用は③）。<strong>補助犬は書かない</strong>。</li>
+              </ul>
+              <div class="bdrill">
+                <span class="rl">症例ドリル案</span>
+                <ol>
+                  <li>自筆が難しい患者から代筆を求められた／車椅子患者から配慮の申し出。「過重な負担」をどう考え、提供・代替案・理由説明のどれを選ぶか。</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ② 指示書 -->
+        <section class="block wide" id="pb-2">
+          <h3 class="h"><span class="kicker">担当 ②</span>障害別 ― 執筆指示書 <span style="font-family:var(--font-mono); font-size:11px; color:var(--amber); font-weight:700; margin-left:6px;">最大ボリューム</span></h3>
+          <div class="spec-item i2">
+            <div class="hd"><span class="id">②</span><span class="ti">医療機関で直面する困りごとと合理的配慮（障害別）</span><span class="role">各論</span></div>
+            <div class="bd">
+              <div class="binfo">
+                <div class="cell"><span class="rl">受講後にできること</span><span class="v">主要な障害種別ごとに、医療機関で生じる代表的な困りごとと、現場で実施できる合理的配慮を挙げられる。</span></div>
+                <div class="cell"><span class="rl">字数の目安（計約14,000字）</span><span class="v">総論1,800／感覚・コミュニケーション3,500／肢体・内部2,800／発達・知的・精神3,500／早見表(図)1,000換算／テスト・ドリル1,200</span></div>
+              </div>
+              <ul class="outline">
+                <li><span class="secn">0</span><span class="sect">総論：4つの落とし穴</span><span class="det">見えない障害／医師の態度／診断の見落とし／設備があっても使われない。〔図B〕早見表。</span></li>
+                <li><span class="secn">1</span><span class="sect">感覚・コミュニケーションの障害<span class="must">必須：視覚・聴覚・言語</span></span><span class="det">1-1 視覚／1-2 聴覚／1-3 言語（構音・失語）。※盲ろうは 1-2／1-3 の補足として簡潔に。</span></li>
+                <li><span class="secn">2</span><span class="sect">肢体不自由・病弱・虚弱（内部障害）<span class="must">必須：肢体不自由・内部障害</span></span><span class="det">2-1 肢体不自由（移乗・診察台・体重測定）／2-2 内部障害（心・呼吸・腎・オストミー・肝・HIV）。</span></li>
+                <li><span class="secn">3</span><span class="sect">発達・知的・精神の障害<span class="must">必須：発達・知的・精神</span></span><span class="det">3-1 発達（ASD/ADHD/LD）／3-2 知的／3-3 精神（統合失調症・気分・依存症）。</span></li>
+                <li><span class="secn">4</span><span class="sect">まとめと確認</span><span class="det">確認テスト＋症例ドリル。</span></li>
+              </ul>
+              <div class="call concept" style="margin-top:14px;">
+                <span class="lab">各障害の統一テンプレート（②の品質と均一性の肝）</span>
+                <p>すべての障害を同じ4枠で書きます。</p>
+                <p style="margin-top:6px;"><strong>① 主な特性 → ② 医療機関での困りごと（3〜4点）→ ③ 合理的配慮（3〜5点）→ ④ エビデンス／ひとこと（1〜2点）</strong></p>
+              </div>
+              <div class="bp-lab">執筆ポイント</div>
+              <ul class="bpoints">
+                <li>粒度は「<strong>まず何に気づき、何をすればよいか</strong>」を即実践できるレベル。専門的リハ手技・精神科専門治療には踏み込まない。</li>
+                <li><strong>量の制御</strong>：必須3グループに集中。盲ろう・高次脳・てんかん・難病は紙幅次第で簡潔 or 相互参照（必須項目外）。</li>
+                <li>「<strong>同じ障害でも程度で配慮は異なる・ひとくくりにしない</strong>」を必ず明記。</li>
+                <li>落とし穴③（診断の見落とし）は<strong>知的・精神の項で具体例</strong>を。聴覚は「筆談が万能でない場面」を外さない。</li>
+                <li><strong>認知症は扱わない</strong>。冒頭で「制度の前提は①」と一文。</li>
+              </ul>
+              <div class="bdrill">
+                <span class="rl">症例ドリル案</span>
+                <ol>
+                  <li>聴覚障害患者の救急受診で、筆談だけで進めてよいか。</li>
+                  <li>ASD患者の健診で、感覚・予測可能性にどう配慮するか。</li>
+                  <li>知的障害患者の腹痛を「いつもの行動」と片付けず精査する（診断の見落とし回避）。</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ③ 指示書 -->
+        <section class="block wide" id="pb-3">
+          <h3 class="h"><span class="kicker">担当 ③</span>共通の取組 ― 執筆指示書</h3>
+          <div class="spec-item i3">
+            <div class="hd"><span class="id">③</span><span class="ti">支援するために必要な取組（障害を問わず共通すること）</span><span class="role">運用</span></div>
+            <div class="bd">
+              <div class="binfo">
+                <div class="cell"><span class="rl">受講後にできること</span><span class="v">障害を問わず共通する支援の考え方・院内体制・情報の扱い・UD・補助犬対応を、自院で実装する視点で説明できる。</span></div>
+                <div class="cell"><span class="rl">字数の目安（計約11,000字）</span><span class="v">総論600／支援の基本・窓口2,500／心理的安全性・情報2,200／UD・実務活用2,500／補助犬2,000／テスト・ドリル1,000</span></div>
+              </div>
+              <ul class="outline">
+                <li><span class="secn">0</span><span class="sect">総論：障害別の各論を支える「共通の構え」</span></li>
+                <li><span class="secn">1</span><span class="sect">支援の基本的な考え方と支援窓口<span class="must">必須：基本的な考え方・支援窓口の必要性</span></span><span class="det">1-1 基本的な考え方（社会モデル・パーソンセンタード・意思決定支援）／1-2 意思表明が困難な場合（代理表明・建設的対話）／1-3 院内の支援窓口・相談体制／1-4 情報共有・職員研修・地域連携（つなぐ窓口）。</span></li>
+                <li><span class="secn">2</span><span class="sect">心理的安全性と情報の取り扱い<span class="must">必須：心理的安全性・情報の取り扱い</span></span><span class="det">2-1 安心して配慮を求められる関係づくり（尊厳を守る接遇）／2-2 障害情報の共有と個人情報保護のバランス（同意）。</span></li>
+                <li><span class="secn">3</span><span class="sect">ユニバーサルデザインと環境整備の実践<span class="must">必須：UD・ガイドライン</span></span><span class="det">3-1 UD・バリアフリー・情報保障／3-2 ガイドラインの実務的な使い方（自院点検）。</span></li>
+                <li><span class="secn">4</span><span class="sect">身体障害者補助犬の受け入れ<span class="must">必須：補助犬・補助犬法・実践例</span></span><span class="det">4-1 補助犬法と3種（盲導犬・介助犬・聴導犬）／4-2 受け入れ実践例とよくある誤解。</span></li>
+                <li><span class="secn">5</span><span class="sect">まとめと確認</span><span class="det">確認テスト＋症例ドリル。</span></li>
+              </ul>
+              <div class="bp-lab">執筆ポイント</div>
+              <ul class="bpoints">
+                <li>視点は「<strong>明日から自院でどう運用するか</strong>」。①の概念説明と差別化するのが成否を分けます。</li>
+                <li><strong>①との切り分け</strong>：ガイドラインは「使い方（点検リスト的）」に／環境整備も「UDの実践」に振る。</li>
+                <li><strong>②との切り分け</strong>：②は障害別の具体、③は横串の共通。</li>
+                <li><strong>補助犬は③が独占</strong>。実践例と誤解（“衛生上だめ”は誤り 等）を具体的に。冒頭で「障害別の具体は②」と一文。</li>
+              </ul>
+              <div class="bdrill">
+                <span class="rl">症例ドリル案</span>
+                <ol>
+                  <li>補助犬同伴の受診への対応。</li>
+                  <li>意思表明が困難な患者への合理的配慮の進め方。</li>
+                  <li>障害情報の院内共有と同意の取り方。</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- テスト設計・責任者運用 -->
+        <section class="block wide" id="pb-ops">
+          <h3 class="h"><span class="kicker">全員共通</span>確認テスト・症例ドリルの様式</h3>
+          <p>見本原稿（頭痛）の作法に合わせます。疾患項目ではないので、症例ドリルは「<strong>臨床判断＋配慮判断</strong>」を問うシナリオにします。</p>
+          <div class="call concept">
+            <span class="lab">様式テンプレート</span>
+            <p>【症例】患者背景＋受診状況　→　【問】選択肢（4〜5択）　→　【正解】　→　【解説】根拠（落とし穴・要件と結びつける）</p>
+          </div>
+
+          <h3 class="h"><span class="kicker">責任者用</span>割当・キックオフ・レビュー</h3>
+          <ul class="clean">
+            <li><strong>割当</strong>：①②③を1人ずつが基本（独立完結しやすい）。1人が複数担当も可。氏名は1項目最大3名まで掲載可。</li>
+          </ul>
+          <div class="call spec">
+            <span class="lab">担当者へ送るキックオフ文（テンプレ）</span>
+            <p>「担当は〔項目〕です。共有ハンドブック＋本指示書のとおり、<strong>必須項目に対応した見出し</strong>で、<strong>全医師向けのレベル</strong>で、<strong>ですます調・確認テスト＋症例ドリル・10,000〜15,000字</strong>でお願いします。<strong>用語と定義は①に合わせ</strong>、〔相互参照の一文〕を入れてください。<strong>認知症は②で扱わず／補助犬は③のみ</strong>です。〆切は施設内提出◯月◯日（学会提出 9/25 の前に）。」</p>
+          </div>
+          <div class="call concept">
+            <span class="lab">レビュー観点（ドラフト点検の5つ）</span>
+            <p>提出前の点検は PART 6「執筆チェックリスト」と連動します。要点は、①必須項目の網羅／②レベル（専門医化していないか）／③3項目間の重複と相互参照／④テスト・ドリルの有無／⑤文末・字数・文献・転載許諾。</p>
           </div>
         </section>
       </div>
